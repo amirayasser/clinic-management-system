@@ -1,0 +1,129 @@
+# JWT Auth System Implementation Plan
+
+A complete security overhaul of the existing auth system. The current implementation stores tokens in `localStorage` (XSS-vulnerable) and has no refresh token flow, no Axios interceptors, and no role-based access control. This plan replaces it with a production-grade JWT auth system.
+
+## Proposed Changes
+
+### Auth Services Layer
+
+#### [NEW] [api.js](file:///d:/work/selfProjects/react-dashboard/src/services/api.js)
+
+Central Axios instance with:
+- `baseURL` from `import.meta.env.VITE_API_BASE_URL`
+- `withCredentials: true` so browser sends HttpOnly refresh token cookie automatically
+- **Request interceptor**: attaches the in-memory access token as `Authorization: Bearer <token>` header
+- **Response interceptor (401 handling)**:
+  - On 401, calls `/auth/refresh-token` to get a new access token using the cookie
+  - Queues concurrent requests during refresh (prevents multiple refresh calls)
+  - Retries the original failed request with the new token
+  - If refresh fails → calls [logout()](file:///d:/work/selfProjects/react-dashboard/src/context/AuthContext.jsx#21-25) and redirects to `/signing`
+
+#### [NEW] [authService.js](file:///d:/work/selfProjects/react-dashboard/src/services/authService.js)
+
+Thin API wrapper with three functions:
+- `loginRequest(email, password)` → `POST /auth/login` — returns `{ user, accessToken }` (refresh token set as HttpOnly cookie by server)
+- `refreshTokenRequest()` → `POST /auth/refresh-token` — returns `{ accessToken }` (cookie sent automatically)
+- `logoutRequest()` → `POST /auth/logout` — server clears the refresh cookie
+
+---
+
+### Auth Context & State
+
+#### [MODIFY] [AuthContext.jsx](file:///d:/work/selfProjects/react-dashboard/src/context/AuthContext.jsx)
+
+Complete rewrite:
+- **Access token stored in React `useRef`** (persists across renders, never in DOM/localStorage)
+- **User object in `useState`** — drives UI reactivity
+- `getAccessToken()` — getter for the Axios interceptor to read the current token
+- `setAccessToken(token)` — setter called after login/refresh
+- [login(email, password)](file:///d:/work/selfProjects/react-dashboard/src/context/AuthContext.jsx#15-20) — calls `loginRequest`, stores user + token in state
+- [logout()](file:///d:/work/selfProjects/react-dashboard/src/context/AuthContext.jsx#21-25) — calls `logoutRequest`, clears state, navigates to `/signing`
+- **`isLoading` state** — `true` during initial silent refresh attempt on mount; prevents flash of login page
+- **`useEffect` on mount** — attempts `refreshTokenRequest()` to restore session (silent refresh); if fails, user stays logged out
+- Exposes: `{ user, isLoading, login, logout, getAccessToken, setAccessToken }`
+
+---
+
+### Routing & Access Control
+
+#### [MODIFY] [ProtectedRoute.jsx](file:///d:/work/selfProjects/react-dashboard/src/routes/ProtectedRoute.jsx)
+
+Enhanced with:
+- Loading spinner while `isLoading` is `true` (waiting for silent refresh)
+- `allowedRoles` prop — optional array of roles (e.g., `["admin"]`)
+- If user's role is not in `allowedRoles`, show "Access Denied" or redirect
+- Falls back to current redirect-to-signing behavior if no user
+
+#### [MODIFY] [App.jsx](file:///d:/work/selfProjects/react-dashboard/src/app/App.jsx)
+
+- Demonstrate `allowedRoles` usage on one route as an example (e.g., admin-only departments page)
+- No other structural changes
+
+---
+
+### Login Page
+
+#### [MODIFY] [SigningPage.jsx](file:///d:/work/selfProjects/react-dashboard/src/pages/SigningPage.jsx)
+
+- Replace mock login with [login(email, password)](file:///d:/work/selfProjects/react-dashboard/src/context/AuthContext.jsx#15-20) from AuthContext (which calls the real API)
+- Add loading/error state for the login form
+- Remove hardcoded token and `localStorage` usage
+
+---
+
+### Configuration
+
+#### [NEW] [.env.example](file:///d:/work/selfProjects/react-dashboard/.env.example)
+
+Documents required environment variables:
+```
+VITE_API_BASE_URL=http://localhost:3000/api
+```
+
+---
+
+### Provider Order
+
+#### [MODIFY] [main.jsx](file:///d:/work/selfProjects/react-dashboard/src/main.jsx)
+
+Move [AuthProvider](file:///d:/work/selfProjects/react-dashboard/src/context/AuthContext.jsx#5-33) **inside** `BrowserRouter` so auth context can use `useNavigate`:
+```jsx
+<BrowserRouter>
+  <AuthProvider>
+    <Provider store={store}>
+      <App />
+    </Provider>
+  </AuthProvider>
+</BrowserRouter>
+```
+
+---
+
+## Expected Backend API Contract
+
+> [!IMPORTANT]
+> This frontend implementation assumes the backend provides these endpoints. You'll need to ensure your API server matches this contract.
+
+| Endpoint | Method | Body | Response | Cookie |
+|---|---|---|---|---|
+| `/auth/login` | POST | `{ email, password }` | `{ user: { id, email, name, role }, accessToken }` | Sets `refreshToken` HttpOnly cookie |
+| `/auth/refresh-token` | POST | — | `{ accessToken }` | Reads `refreshToken` cookie |
+| `/auth/logout` | POST | — | `{ message }` | Clears `refreshToken` cookie |
+
+## Verification Plan
+
+### Automated
+1. **Build check**: `npm run build` must complete without errors
+
+### Manual (requires a running backend)
+1. Start the app with `npm run dev`
+2. Confirm the app loads the signing page when not logged in
+3. When the backend is connected:
+   - Login with valid credentials → redirected to `/patients`
+   - Refresh the page → session should survive (silent refresh)
+   - Access a role-restricted route with wrong role → see "Access Denied"
+   - Wait for access token to expire → next API call should silently refresh
+   - Invalidate refresh token on server → next API call should redirect to login
+
+> [!NOTE]
+> Without a running backend, the full auth flows can't be tested end-to-end. The build check confirms the code compiles correctly. The auth logic is designed to degrade gracefully — if the backend is unreachable, the user will be logged out on page reload.

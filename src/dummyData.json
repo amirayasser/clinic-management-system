@@ -1,0 +1,608 @@
+{
+  "doctors": [
+    {
+      "id": "doc1",
+      "name": "Dr. Sarah Johnson",
+      "bio": "Specialist in cosmetic dentistry with over 15 years of experience in creating beautiful smiles.",
+      "phone": "+1 (555) 123-4567",
+      "location": "Downtown Dental Clinic, New York, NY",
+      "specialty": "Dentist",
+      "fees": "$150",
+      "timeTables": [
+        "Monday - Friday: 9:00 AM - 5:00 PM",
+        "Saturday: 10:00 AM - 2:00 PM"
+      ],
+      "img": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah"
+    },
+    {
+      "id": "doc2",
+      "name": "Dr. Michael Chen",
+      "bio": "Board-certified cardiologist focusing on preventive heart care and advanced cardiac diagnostics.",
+      "phone": "+1 (555) 987-6543",
+      "location": "Heart & Vascular Center, Brooklyn, NY",
+      "specialty": "Cardiologist",
+      "fees": "$250",
+      "timeTables": [
+        "Tuesday - Thursday: 8:00 AM - 4:00 PM"
+      ],
+      "img": "https://api.dicebear.com/7.x/avataaars/svg?seed=Michael"
+    },
+    {
+      "id": "doc3",
+      "name": "Dr. Emily Rodriguez",
+      "bio": "Pediatrician dedicated to providing compassionate care for children from infancy through adolescence.",
+      "phone": "+1 (555) 456-7890",
+      "location": "Sunshine Pediatrics, Queens, NY",
+      "specialty": "Pediatrician",
+      "fees": "$120",
+      "timeTables": [
+        "Monday, Wednesday, Friday: 10:00 AM - 6:00 PM"
+      ],
+      "img": "https://api.dicebear.com/7.x/avataaars/svg?seed=Emily"
+    },
+    {
+      "id": "doc4",
+      "name": "Dr. James Wilson",
+      "bio": "Orthopedic surgeon specializing in sports medicine and minimally invasive joint procedures.",
+      "phone": "+1 (555) 222-3333",
+      "location": "Orthopedic Excellence Center, Bronx, NY",
+      "specialty": "Orthopedic",
+      "fees": "$300",
+      "timeTables": [
+        "Monday - Thursday: 7:30 AM - 3:30 PM"
+      ],
+      "img": "https://api.dicebear.com/7.x/avataaars/svg?seed=James"
+    },
+    {
+      "id": "doc5",
+      "name": "Dr. Linda Martinez",
+      "bio": "Expert dermatologist specializing in skin cancer treatment and advanced aesthetic procedures.",
+      "phone": "+1 (555) 444-5555",
+      "location": "Skin Care Institute, Manhattan, NY",
+      "specialty": "Dermatologist",
+      "fees": "$180",
+      "timeTables": [
+        "Monday - Friday: 10:00 AM - 4:00 PM"
+      ],
+      "img": "https://api.dicebear.com/7.x/avataaars/svg?seed=Linda"
+    },
+    {
+      "id": "doc6",
+      "name": "Dr. Robert Wilson",
+      "bio": "Specialist in orthopedic surgery with a focus on spine health and joint replacement.",
+      "phone": "+1 (555) 666-7777",
+      "location": "Spine & Joint Clinic, Staten Island, NY",
+      "specialty": "Orthopedic",
+      "fees": "$280",
+      "timeTables": [
+        "Wednesday - Saturday: 9:00 AM - 5:00 PM"
+      ],
+      "img": "https://api.dicebear.com/7.x/avataaars/svg?seed=Robert"
+    },
+    {
+      "id": "doc7",
+      "name": "Dr. Susan Miller",
+      "bio": "Neurologist focusing on the treatment of chronic migraines and neurological disorders.",
+      "phone": "+1 (555) 888-9999",
+      "location": "Brain Health Center, Manhattan, NY",
+      "specialty": "Neurologist",
+      "fees": "$220",
+      "timeTables": [
+        "Monday - Wednesday: 9:00 AM - 3:00 PM"
+      ],
+      "img": "https://api.dicebear.com/7.x/avataaars/svg?seed=Susan"
+    },
+    {
+      "id": "doc8",
+      "name": "Dr. David Brown",
+      "bio": "Oncologist dedicated to providing comprehensive cancer care and innovative treatments.",
+      "phone": "+1 (555) 111-3333",
+      "location": "Hope Cancer Center, Brooklyn, NY",
+      "specialty": "Oncologist",
+      "fees": "$350",
+      "timeTables": [
+        "Monday - Friday: 8:00 AM - 4:00 PM"
+      ],
+      "img": "https://api.dicebear.com/7.x/avataaars/svg?seed=David"
+    },
+    {
+      "id": "doc9",
+      "name": "Dr. Karen White",
+      "bio": "Gynecologist providing comprehensive women's health services and prenatal care.",
+      "phone": "+1 (555) 222-4444",
+      "location": "Women's Wellness Clinic, Queens, NY",
+      "specialty": "Gynecologist",
+      "fees": "$140",
+      "timeTables": [
+        "Tuesday, Thursday, Saturday: 9:00 AM - 5:00 PM"
+      ],
+      "img": "https://api.dicebear.com/7.x/avataaars/svg?seed=Karen"
+    },
+    {
+      "id": "doc10",
+      "name": "Dr. Richard Taylor",
+      "bio": "Psychiatrist specializing in adolescent mental health and mood disorders.",
+      "phone": "+1 (555) 333-5555",
+      "location": "Mind & Soul Clinic, Bronx, NY",
+      "specialty": "Psychiatrist",
+      "fees": "$200",
+      "timeTables": [
+        "Monday - Friday: 11:00 AM - 7:00 PM"
+      ],
+      "img": "https://api.dicebear.com/7.x/avataaars/svg?seed=Richard"
+    },
+    {
+      "id": "doc11",
+      "name": "Dr. Jennifer Harris",
+      "bio": "Endocrinologist focusing on diabetes management and hormonal health.",
+      "phone": "+1 (555) 444-6666",
+      "location": "Endocrine Specialists, Brooklyn, NY",
+      "specialty": "Endocrinologist",
+      "fees": "$190",
+      "timeTables": [
+        "Monday - Thursday: 8:30 AM - 4:30 PM"
+      ],
+      "img": "https://api.dicebear.com/7.x/avataaars/svg?seed=Jennifer"
+    }
+  ],
+  "patients": [
+    {
+      "id": "pat1",
+      "name": "Alice Thompson",
+      "location": "Manhattan, NY",
+      "phone": "+1 (555) 111-2222",
+      "appointmentDate": "2024-03-25",
+      "appointmentTime": "10:30 AM",
+      "doctorId": "doc1"
+    },
+    {
+      "id": "pat2",
+      "name": "Robert Miller",
+      "location": "Jersey City, NJ",
+      "phone": "+1 (555) 333-4444",
+      "appointmentDate": "2024-03-25",
+      "appointmentTime": "02:00 PM",
+      "doctorId": "doc2"
+    },
+    {
+      "id": "pat3",
+      "name": "Sophia Garcia",
+      "location": "Brooklyn, NY",
+      "phone": "+1 (555) 555-6666",
+      "appointmentDate": "2024-03-26",
+      "appointmentTime": "09:15 AM",
+      "doctorId": "doc3"
+    },
+    {
+      "id": "pat4",
+      "name": "John Doe",
+      "location": "Queens, NY",
+      "phone": "+1 (555) 777-8888",
+      "appointmentDate": "2024-03-26",
+      "appointmentTime": "11:45 AM",
+      "doctorId": "doc1"
+    },
+    {
+      "id": "pat5",
+      "name": "Emily Davis",
+      "location": "Bronx, NY",
+      "phone": "+1 (555) 999-0000",
+      "appointmentDate": "2024-03-27",
+      "appointmentTime": "01:15 PM",
+      "doctorId": "doc5"
+    },
+    {
+      "id": "pat6",
+      "name": "Michael Wilson",
+      "location": "Staten Island, NY",
+      "phone": "+1 (555) 123-9876",
+      "appointmentDate": "2024-03-27",
+      "appointmentTime": "03:30 PM",
+      "doctorId": "doc6"
+    },
+    {
+      "id": "pat7",
+      "name": "Sarah Parker",
+      "location": "Manhattan, NY",
+      "phone": "+1 (555) 234-8765",
+      "appointmentDate": "2024-03-28",
+      "appointmentTime": "10:00 AM",
+      "doctorId": "doc7"
+    },
+    {
+      "id": "pat8",
+      "name": "David Miller",
+      "location": "Brooklyn, NY",
+      "phone": "+1 (555) 345-7654",
+      "appointmentDate": "2024-03-28",
+      "appointmentTime": "11:30 AM",
+      "doctorId": "doc8"
+    },
+    {
+      "id": "pat9",
+      "name": "Jessica Garcia",
+      "location": "Queens, NY",
+      "phone": "+1 (555) 456-6543",
+      "appointmentDate": "2024-03-29",
+      "appointmentTime": "02:00 PM",
+      "doctorId": "doc9"
+    },
+    {
+      "id": "pat10",
+      "name": "Kevin Hernandez",
+      "location": "Bronx, NY",
+      "phone": "+1 (555) 567-5432",
+      "appointmentDate": "2024-03-29",
+      "appointmentTime": "04:15 PM",
+      "doctorId": "doc10"
+    },
+    {
+      "id": "pat11",
+      "name": "Ashley Martinez",
+      "location": "Brooklyn, NY",
+      "phone": "+1 (555) 678-4321",
+      "appointmentDate": "2024-03-30",
+      "appointmentTime": "09:00 AM",
+      "doctorId": "doc11"
+    },
+    {
+      "id": "pat12",
+      "name": "Brian Robinson",
+      "location": "Manhattan, NY",
+      "phone": "+1 (555) 789-3210",
+      "appointmentDate": "2024-03-30",
+      "appointmentTime": "12:00 PM",
+      "doctorId": "doc1"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "apt1",
+      "patientId": "pat1",
+      "doctorId": "doc1",
+      "patientName": "Alice Thompson",
+      "doctorName": "Dr. Sarah Johnson",
+      "fees": "$100",
+      "date": "2024-03-25",
+      "time": "10:30 AM",
+      "status": "Canceled",
+      "type": "General Checkup"
+    },
+    {
+      "id": "apt2",
+      "patientId": "pat2",
+      "doctorId": "doc2",
+      "patientName": "Robert Miller",
+      "doctorName": "Dr. Michael Chen",
+      "fees": "",
+      "date": "2024-03-25",
+      "time": "02:00 PM",
+      "status": "In Progress",
+      "type": "Heart Consultation"
+    },
+    {
+      "id": "apt3",
+      "patientId": "pat3",
+      "doctorId": "doc3",
+      "patientName": "Sophia Garcia",
+      "doctorName": "Dr. Emily Rodriguez",
+      
+      "date": "2024-03-26",
+      "time": "09:15 AM",
+      "status": "Accepted",
+      "type": "Vaccination"
+    },
+    {
+      "id": "apt4",
+      "patientId": "pat4",
+      "doctorId": "doc1",
+      "patientName": "John Doe",
+      "doctorName": "Dr. Sarah Johnson",
+      "fees": "$250",
+      "date": "2024-03-26",
+      "time": "11:45 AM",
+      "status": "Canceled",
+      "type": "Dental Cleaning"
+    },
+    {
+      "id": "apt5",
+      "patientId": "pat1",
+      "doctorId": "doc4",
+      "patientName": "Alice Thompson",
+      "doctorName": "Dr. James Wilson",
+      "fees": "$300",
+      "date": "2024-04-02",
+      "time": "01:00 PM",
+      "status": "In Progress",
+      "type": "Knee Consultation"
+    },
+    {
+      "id": "apt6",
+      "patientId": "pat5",
+      "doctorId": "doc5",
+      "patientName": "Emily Davis",
+      "doctorName": "Dr. Linda Martinez",
+      "fees": "$350",
+      "date": "2024-03-27",
+      "time": "01:15 PM",
+      "status": "Accepted",
+      "type": "Skin Checkup"
+    },
+    {
+      "id": "apt7",
+      "patientId": "pat6",
+      "doctorId": "doc6",
+      "patientName": "Michael Wilson",
+      "doctorName": "Dr. Robert Wilson",
+      "fees": "$400",
+      "date": "2024-03-27",
+      "time": "03:30 PM",
+      "status": "Canceled",
+      "type": "Back Pain Follow-up"
+    },
+    {
+      "id": "apt8",
+      "patientId": "pat7",
+      "doctorId": "doc7",
+      "patientName": "Sarah Parker",
+      "doctorName": "Dr. Susan Miller",
+      "fees": "$450",
+      "date": "2024-03-28",
+      "time": "10:00 AM",
+      "status": "Accepted",
+      "type": "Migraine Consultation"
+    },
+    {
+      "id": "apt9",
+      "patientId": "pat8",
+      "doctorId": "doc8",
+      "patientName": "David Miller",
+      "doctorName": "Dr. David Brown",
+      "fees": "$500",
+      "date": "2024-03-28",
+      "time": "11:30 AM",
+      "status": "In Progress",
+      "type": "Chemotherapy Session"
+    },
+    {
+      "id": "apt10",
+      "patientId": "pat9",
+      "doctorId": "doc9",
+      "patientName": "Jessica Garcia",
+      "doctorName": "Dr. Karen White",
+      "fees": "$550",
+      "date": "2024-03-29",
+      "time": "02:00 PM",
+      "status": "Canceled",
+      "type": "Prenatal Visit"
+    },
+    {
+      "id": "apt11",
+      "patientId": "pat10",
+      "doctorId": "doc10",
+      "patientName": "Kevin Hernandez",
+      "doctorName": "Dr. Richard Taylor",
+      "fees": "$550",
+      "date": "2024-03-29",
+      "time": "04:15 PM",
+      "status": "Accepted",
+      "type": "Therapy Session"
+    },
+    {
+      "id": "apt12",
+      "patientId": "pat11",
+      "doctorId": "doc11",
+      "patientName": "Ashley Martinez",
+      "doctorName": "Dr. Jennifer Harris",
+      "fees": "$600",
+      "date": "2024-03-30",
+      "time": "09:00 AM",
+      "status": "In Progress",
+      "type": "Diabetes Checkup"
+    },
+    {
+      "id": "apt13",
+      "patientId": "pat12",
+      "doctorId": "doc1",
+      "patientName": "Brian Robinson",
+      "doctorName": "Dr. Sarah Johnson",
+      "fees": "$650",
+      "date": "2024-03-30",
+      "time": "12:00 PM",
+      "status": "Canceled",
+      "type": "Root Canal"
+    },
+    {
+      "id": "apt14",
+      "patientId": "pat13",
+      "doctorId": "doc2",
+      "patientName": "Lisa Anderson",
+      "doctorName": "Dr. Michael Chen",
+      "fees": "$700",
+      "date": "2024-03-31",
+      "time": "03:00 PM",
+      "status": "Accepted",
+      "type": "Cardiology Follow-up"
+    },
+    {
+      "id": "apt15",
+      "patientId": "pat14",
+      "doctorId": "doc3",
+      "patientName": "James Wilson",
+      "doctorName": "Dr. Emily Rodriguez",
+      "fees": "$750",
+      "date": "2024-03-31",
+      "time": "04:30 PM",
+      "status": "In Progress",
+      "type": "Pediatric Checkup"
+    },
+    {
+      "id": "apt16",
+      "patientId": "pat15",
+      "doctorId": "doc4",
+      "patientName": "Maria Garcia",
+      "doctorName": "Dr. James Wilson",
+      "fees": "$800",
+      "date": "2024-04-01",
+      "time": "10:00 AM",
+      "status": "Canceled",
+      "type": "Orthopedic Consultation"
+    },
+    {
+      "id": "apt17",
+      "patientId": "pat16",
+      "doctorId": "doc5",
+      "patientName": "Daniel Martinez",
+      "doctorName": "Dr. Linda Martinez",
+      "fees": "$850",
+      "date": "2024-04-01",
+      "time": "11:30 AM",
+      "status": "Accepted",
+      "type": "Dermatology Treatment"
+    },
+    {
+      "id": "apt18",
+      "patientId": "pat17",
+      "doctorId": "doc6",
+      "patientName": "Jennifer Hernandez",
+      "doctorName": "Dr. Robert Wilson",
+      "fees": "$900",
+      "date": "2024-04-02",
+      "time": "01:00 PM",
+      "status": "In Progress",
+      "type": "Neurology Consultation"
+    },
+    {
+      "id": "apt19",
+      "patientId": "pat18",
+      "doctorId": "doc7",
+      "patientName": "Matthew Lopez",
+      "doctorName": "Dr. Susan Miller",
+      "fees": "$950",
+      "date": "2024-04-02",
+      "time": "02:30 PM",
+      "status": "Canceled",
+      "type": "Eye Exam"
+    },
+    {
+      "id": "apt20",
+      "patientId": "pat19",
+      "doctorId": "doc8",
+      "patientName": "Elizabeth Gonzalez",
+      "doctorName": "Dr. David Brown",
+      "fees": "$1000",
+      "date": "2024-04-03",
+      "time": "09:00 AM",
+      "status": "Accepted",
+      "type": "Oncology Consultation"
+    },
+    {
+      "id": "apt21",
+      "patientId": "pat20",
+      "doctorId": "doc9",
+      "patientName": "Joseph Wilson",
+      "doctorName": "Dr. Karen White",
+      "fees": "$1050",
+      "date": "2024-04-03",
+      "time": "11:00 AM",
+      "status": "In Progress",
+      "type": "Gynecology Checkup"
+    },
+    {
+      "id": "apt22",
+      "patientId": "pat21",
+      "doctorId": "doc10",
+      "patientName": "Amanda Taylor",
+      "doctorName": "Dr. Richard Taylor",
+      "fees": "$1100",
+      "date": "2024-04-04",
+      "time": "01:30 PM",
+      "status": "Canceled",
+      "type": "Physical Therapy"
+    },
+    {
+      "id": "apt23",
+      "patientId": "pat22",
+      "doctorId": "doc11",
+      "patientName": "Christopher Anderson",
+      "doctorName": "Dr. Jennifer Harris",
+      "fees": "$1150",
+      "date": "2024-04-04",
+      "time": "03:00 PM",
+      "status": "Accepted",
+      "type": "Diabetes Management"
+    },
+    {
+      "id": "apt24",
+      "patientId": "pat23",
+      "doctorId": "doc1",
+      "patientName": "Melissa Thomas",
+      "doctorName": "Dr. Sarah Johnson",
+      "fees": "$1200",
+      "date": "2024-04-05",
+      "time": "09:30 AM",
+      "status": "In Progress",
+      "type": "Dental Cleaning"
+    },
+    {
+      "id": "apt25",
+      "patientId": "pat24",
+      "doctorId": "doc2",
+      "patientName": "Andrew Jackson",
+      "doctorName": "Dr. Michael Chen",
+      "fees": "$1250",
+      "date": "2024-04-05",
+      "time": "11:00 AM",
+      "status": "Canceled",
+      "type": "Heart Consultation"
+    },
+    {
+      "id": "apt26",
+      "patientId": "pat25",
+      "doctorId": "doc3",
+      "patientName": "Stephanie White",
+      "doctorName": "Dr. Emily Rodriguez",
+      "fees": "$1300",
+      "date": "2024-04-06",
+      "time": "02:00 PM",
+      "status": "Accepted",
+      "type": "Vaccination"
+    },
+    {
+      "id": "apt27",
+      "patientId": "pat26",
+      "doctorId": "doc4",
+      "patientName": "Joshua Harris",
+      "doctorName": "Dr. James Wilson",
+      "fees": "$1350",
+      "date": "2024-04-06",
+      "time": "03:30 PM",
+      "status": "In Progress",
+      "type": "Knee Consultation"
+    },
+    {
+      "id": "apt28",
+      "patientId": "pat27",
+      "doctorId": "doc5",
+      "patientName": "Nicole Martin",
+      "doctorName": "Dr. Linda Martinez",
+      "fees": "$1400",
+      "date": "2024-04-07",
+      "time": "10:00 AM",
+      "status": "Canceled",
+      "type": "Skin Checkup"
+    },
+    {
+      "id": "apt29",
+      "patientId": "pat28",
+      "doctorId": "doc6",
+      "patientName": "Kevin Thompson",
+      "doctorName": "Dr. Robert Wilson",
+      "fees": "$1450",
+      "date": "2024-03-25",
+      "time": "11:00 AM",
+      "status": "Accepted",
+      "type": "Back Pain Follow-up"
+    }
+  ]
+}
